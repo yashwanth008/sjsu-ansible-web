@@ -1,0 +1,6 @@
+[web]
+vm1 ansible_host=18.225.35.222 ansible_user=ubuntu ansible_ssh_private_key_file=/Users/yashwanth/Downloads/sjsu-key.pem server_id=1
+vm2 ansible_host=3.22.99.42 ansible_user=ubuntu ansible_ssh_private_key_file=/Users/yashwanth/Downloads/sjsu-key.pem server_id=2
+
+[web:vars]
+web_port=8080

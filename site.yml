@@ -1,0 +1,22 @@
+---
+# Usage:
+#   ansible-playbook -i inventory/hosts.yml site.yml --tags deploy
+#   ansible-playbook -i inventory/hosts.yml site.yml --tags undeploy
+
+- name: DEPLOY webserver to VM1 and VM2
+  hosts: web
+  become: true
+  tags: [deploy]
+  vars:
+    desired_state: present
+  roles:
+    - role: webserver
+
+- name: UNDEPLOY webserver from VM1 and VM2
+  hosts: web
+  become: true
+  tags: [undeploy]
+  vars:
+    desired_state: absent
+  roles:
+    - role: webserver
